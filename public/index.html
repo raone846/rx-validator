@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prescription validator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Prescription validator</h1>
+    <p class="hint" id="limits">Checks a spectacle prescription for implausible or badly written values.</p>
+
+    <form id="rx" novalidate>
+      <fieldset>
+        <legend>Prescription</legend>
+        <table class="grid">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">SPH</th><th scope="col">CYL</th><th scope="col">Axis</th><th scope="col">ADD</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Right (OD)</th>
+              <td><input name="right.sph" aria-label="Right SPH" placeholder="-2.25" autocomplete="off"><small></small></td>
+              <td><input name="right.cyl" aria-label="Right CYL" placeholder="-0.75" autocomplete="off"><small></small></td>
+              <td><input name="right.axis" aria-label="Right Axis" placeholder="090" autocomplete="off"><small></small></td>
+              <td><input name="right.add" aria-label="Right ADD" placeholder="+2.00" autocomplete="off"><small></small></td>
+            </tr>
+            <tr>
+              <th scope="row">Left (OS)</th>
+              <td><input name="left.sph" aria-label="Left SPH" placeholder="-2.00" autocomplete="off"><small></small></td>
+              <td><input name="left.cyl" aria-label="Left CYL" autocomplete="off"><small></small></td>
+              <td><input name="left.axis" aria-label="Left Axis" autocomplete="off"><small></small></td>
+              <td><input name="left.add" aria-label="Left ADD" placeholder="+2.00" autocomplete="off"><small></small></td>
+            </tr>
+          </tbody>
+        </table>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fitting and date <span class="optional">(optional)</span></legend>
+        <div class="row">
+          <label>PD, both eyes (mm)<input name="pd.binocular" placeholder="63" autocomplete="off"><small></small></label>
+          <label>or Right PD<input name="pd.right" placeholder="31.5" autocomplete="off"><small></small></label>
+          <label>Left PD<input name="pd.left" placeholder="31.5" autocomplete="off"><small></small></label>
+          <label>Prescription date<input name="date" type="date"><small></small></label>
+        </div>
+      </fieldset>
+
+      <div class="buttons">
+        <button type="submit">Validate</button>
+        <button type="button" id="example">Fill a valid example</button>
+        <button type="reset" id="clear">Clear</button>
+      </div>
+    </form>
+
+    <section id="result" role="status" aria-live="polite" hidden></section>
+
+    <details>
+      <summary>Send raw JSON to the API (try empty or broken input)</summary>
+      <p class="hint">POST /api/validate. Whatever you type is sent exactly as is.</p>
+      <textarea id="raw" spellcheck="false">{"right": {"sph": "2.25", "cyl": "-0.75", "axis": "x90"}, "left": {"sph": "abc"}}</textarea>
+      <button type="button" id="sendRaw">Send raw</button>
+      <pre id="rawOut">(response appears here)</pre>
+    </details>
+
+    <p class="disclaimer">
+      Checks plausibility and notation only. It is not a medical device and does not replace an eye-care professional.
+    </p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

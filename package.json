@@ -1,0 +1,13 @@
+{
+  "name": "rx-validator",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Validates spectacle prescriptions (SPH, CYL, Axis for each eye) and returns specific errors.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
